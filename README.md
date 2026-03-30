@@ -76,21 +76,9 @@ Also, for experiment, you'd get into `exp_methods` directory and follow their gu
 
 ### Train the model
 
-**Train the Reconstructor:**
-
-We provide the Forecast-MAE as the default discriminator. Otherwise, you can surely implement other nets as disc in `exp_methods`.
+We provide the Forecast-MAE as the default victim. Otherwise, you can surely implement other nets as disc in `exp_methods`.
 ```shell
-& python train.py data_root=/path/to/data/root model=reconstructor
-```
-
-**Train the Generator:**
-```shell
-& python train.py data_root=/path/to/data/root model=generator
-```
-
-**Train the Constrainer:**
-```shell
-& python train.py data_root=/path/to/data/root model=constrainer
+& python train.py data_root=/path/to/data/root model=pat
 ```
 
 ### Test the result
