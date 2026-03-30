@@ -1,0 +1,34 @@
+defaults:
+  - hydra: default
+  - datamodule: av2
+  - model: pat
+  - _self_
+
+seed: 42
+monitor: val/total_loss
+save_top_k: 10
+
+data_root: /data/zyq/av2
+checkpoint: 
+pretrained_weights:
+output: ${model.name}-${model.phase}
+
+num_workers: 8
+gpus: 1
+sync_bn: true
+batch_size: 128
+epochs: 30
+warmup_epochs: 5
+
+lr: 1e-4
+weight_decay: 1e-4
+gradient_clip_val: 5
+gradient_clip_algorithm: norm
+
+limit_train_batches:
+limit_val_batches:
+limit_test_batches:
+log_model: all
+test: false
+
+wandb: online
